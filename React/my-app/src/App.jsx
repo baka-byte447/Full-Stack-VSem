@@ -1,33 +1,25 @@
 import './App.css'
-import Button from './Button.jsx'
-import { useState } from 'react'
 
+import Button, { MyButton, MyButton1 } from './Button.jsx'
+import UserDetails from './userDetails.jsx'
 
 function App() {
-
-  const [count, setCount] = useState(0)
-
-  const handleBtnClick = () => setCount((count) => count+1);
-  const obj = {
-    src : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSue--mhreNaE6Rqry4uXLEhsoZU-NDUxQQcUmE-z4Ang&s",
-    id : "1234",
-    name : "DUCK"
+  const sectionClass = 'center'
+  const details = {
+    name: 'GLA',
+    city: 'Mathura',
+    // img: 'https://picsum.photos/id/237/200/300',
+    // imgAlt: 'A placeholder image',
   }
+
   return(
-    <>
-      <section id="center">
+    <section id={sectionClass}>
+      <Button/>
+      <MyButton>Click me</MyButton>
+      <MyButton1 />
 
-        <img src="obj.src" alt="" style={{width:"10%"}} />
-        <p className="test">{obj.id}</p>
-        <p className="test">{obj.name}</p>
-
-        <Button count={count} handleBtnClick={handleBtnClick}/>
-        <Button count={count} handleBtnClick={handleBtnClick}/>
-        <Button count={count} handleBtnClick={handleBtnClick}/>
-        <Button count={count} handleBtnClick={handleBtnClick}/>
-        <Button count={count} handleBtnClick={handleBtnClick}/>
-      </section>
-    </>
+      <UserDetails details={details} />
+    </section>
   )
 }
 export default App

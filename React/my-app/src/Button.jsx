@@ -1,21 +1,43 @@
+import { useState } from 'react'
 
-function Button({count, handleBtnClick}){
-
+export function MyButton() {
+  const [clicked, setClicked] = useState(false)
 
   return (
-    <>
-      <section id="center">
-        <button
-          type="button"
-          className="counter"
-          onClick={handleBtnClick}
-        >
-            COUNT IS {count}
-        </button>
-      </section>
-
-    </>
+    <button
+      type="button"
+      className="counter"
+      onClick={() => setClicked((wasClicked) => !wasClicked)}
+    >
+      {clicked ? 'Clicked!' : 'My Button'}
+    </button>
   )
 }
 
-export default Button
+export function MyButton1() {
+  const [count, setCount] = useState(0)
+
+  return (
+    <button
+      type="button"
+      className="counter"
+      onClick={() => setCount((currentCount) => currentCount + 1)}
+    >
+      MyButton clicks: {count}
+    </button>
+  )
+}
+
+export default function Button() {
+  const [count, setCount] = useState(0)
+
+  return (
+    <button
+      type="button"
+      className="counter"
+      onClick={() => setCount((currentCount) => currentCount + 1)}
+    >
+      Count is {count}
+    </button>
+  )
+}
